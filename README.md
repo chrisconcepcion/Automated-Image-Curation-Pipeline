@@ -75,7 +75,7 @@ Done.
   }
 }
 
-## B1 Write UP
+## B1 Write Up
 What we cleaned
 - Removed bad files: zero byte(corrupted) and unreadable images.
 - Fixed odd file names: converted names to safe slugs (letters, numbers, dashes).
@@ -92,3 +92,25 @@ Where the results live
 - Review buckets: "data/review/{reason}/"
 - Reports: data/reports/manifest.csv and summary.json
 - Clean splits: data/reports/train_split_clean.csv, data/reports/val_split_clean.csv
+
+## B2 Write Up
+I currently do not have an nvidia gpu on my workstation so I am going to use cpu only with torch.
+python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+All images are 32×32 RGB (CIFAR-10). We train at 32×32.
+In a quick shape check: assert that a batch from the DataLoader is [B, 3, 32, 32].
+In config: set IMG_SIZE=32 so it’s obvious in code.
+
+Smoketest train.py with 1 epoch:
+python3 train.py --epochs 1 --limit-steps 2 --no-save
+
+Full training set:
+python3 train.py 
+
+Full Writeup:
+Resolution: All images are 32×32 RGB (CIFAR-10). We train and evaluate at 32×32.
+Training policy: No global resize. We use RandomCrop(32, padding=4) + RandomHorizontalFlip, then Normalize with CIFAR-10 mean/std. This keeps final tensors at 32×32.
+Evaluation policy: No padding/resize; just ToTensor + Normalize at 32×32.
+Sanity check: We log the first batch shape to confirm [B, 3, 32, 32] at runtime.
+Config: IMG_SIZE=32 centralizes the resolution in code.
+Note: CIFAR-10-C corruptions are also 32×32, so robustness eval uses the same input size.
