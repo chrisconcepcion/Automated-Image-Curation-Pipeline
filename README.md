@@ -41,7 +41,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 ### Install packages
-pip install opencv-python pillow numpy pandas scikit-image ImageHash tqdm python-slugify scikit-learn jupyter
+pip install opencv-python pillow numpy pandas scikit-image ImageHash tqdm python-slugify scikit-learn jupyter matplotlib
 
 ### Makes a 5k image validation set 
 python3 make_splits.py --csv data/images/trainLabels.csv --images data/images/train --outdir data/images --val-size 5000
