@@ -1,0 +1,10 @@
+{
+  "total": 350000,
+  "kept": 316539,
+  "by_action": {
+    "keep": 316539,
+    "drop_exact_dup": 33417,
+    "review_exposure": 33,
+    "review_low_content": 11
+  }
+}
